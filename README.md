@@ -22,12 +22,24 @@ lib/
 └── features/
     └── crypto_list/
         ├── data/
-        │   ├── models/                # Data models (DTOs)
-        │   └── repositories/          # Data sources & API calls
+        │   ├── models/
+        │   │   └── crypto_model.dart          # DTO (id, name, symbol, priceUsd, percentChange24h)
+        │   └── repositories/
+        │       ├── crypto_repository.dart      # Abstract contract
+        │       └── crypto_repository_impl.dart # Dio-based implementation with error handling
         └── presentation/
-            ├── notifiers/             # ViewModels (Riverpod providers)
-            └── views/                 # UI screens (ConsumerWidget)
+            ├── notifiers/
+            │   └── crypto_list_notifier.dart   # Riverpod providers (CryptoList, CryptoRepository, Dio)
+            └── views/
+                └── crypto_list_screen.dart     # ConsumerWidget UI
 ```
+
+### Data Layer Design
+
+- **Abstract repository** (`crypto_repository.dart`): Defines the `fetchTopCryptos()` contract, enabling easy swapping of implementations (real API, mock, etc.).
+- **Concrete implementation** (`crypto_repository_impl.dart`): Uses Dio to call the CoinGecko API, with try-catch error handling that rethrows `DioException` and wraps unexpected errors.
+- **Model** (`crypto_model.dart`): Pure Dart class with `fromJson` factory, mapping CoinGecko JSON keys (`current_price` → `priceUsd`, `price_change_percentage_24h` → `percentChange24h`).
+- **Riverpod wiring**: The `cryptoRepositoryProvider` exposes the abstract `CryptoRepository` type but returns a `CryptoRepositoryImpl` instance, keeping the presentation layer decoupled from the implementation.
 
 ## Getting Started
 

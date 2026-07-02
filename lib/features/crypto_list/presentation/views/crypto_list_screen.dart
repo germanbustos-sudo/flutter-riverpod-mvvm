@@ -19,11 +19,11 @@ class CryptoListScreen extends ConsumerWidget {
             return ListTile(
               leading: Text(crypto.symbol.toUpperCase()),
               title: Text(crypto.name),
-              subtitle: Text('\$${crypto.currentPrice.toStringAsFixed(2)}'),
+              subtitle: Text('\$${crypto.priceUsd.toStringAsFixed(2)}'),
               trailing: Text(
-                '${crypto.priceChange24h.toStringAsFixed(2)}%',
+                '${crypto.percentChange24h.toStringAsFixed(2)}%',
                 style: TextStyle(
-                  color: crypto.priceChange24h >= 0 ? Colors.green : Colors.red,
+                  color: crypto.percentChange24h >= 0 ? Colors.green : Colors.red,
                 ),
               ),
             );

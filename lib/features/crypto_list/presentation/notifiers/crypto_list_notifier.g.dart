@@ -6,7 +6,7 @@ part of 'crypto_list_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$cryptoRepositoryHash() => r'1409584283d51ef8c5391acdd1535f1425549cd7';
+String _$cryptoRepositoryHash() => r'c199104bd267ef672b635b28083d266aa5cf23b6';
 
 /// See also [cryptoRepository].
 @ProviderFor(cryptoRepository)
@@ -40,7 +40,7 @@ final dioProvider = AutoDisposeProvider<Dio>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef DioRef = AutoDisposeProviderRef<Dio>;
-String _$cryptoListHash() => r'2a897cb98679d82c84ef624d561314a759666a3e';
+String _$cryptoListHash() => r'0890efaf62467dc9ecde6e38db54c1669630a771';
 
 /// See also [CryptoList].
 @ProviderFor(CryptoList)
